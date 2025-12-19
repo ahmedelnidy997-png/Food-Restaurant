@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Lover - Restaurant System</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <!--Header start-->
+    <header id="home">
+      <div id="navbar">
+        <img src="logo.png" alt="Logo Food Lover" />
+        <nav>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#offers">Offers</a></li>
+            <li><a href="#contact">Contact</a></li>
+
+            <!-- أزرار الأكشن -->
+            <li><a href="#" id="authBtn" class="auth-btn">Login</a></li>
+
+            <li>
+              <a href="#" id="cartBtn" class="cart-btn">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount">0</span>
+              </a>
+            </li>
+
+            <!-- زر الأدمن في الآخر -->
+            <li>
+              <a href="admin.html" class="admin-link">
+                <i class="fas fa-user-shield"></i> Admin
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="mobile-menu-toggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+      <div class="content">
+        <h1>
+          Welcome to <span class="primary-text"> Food Lover </span> Restaurant
+        </h1>
+        <p>Here you can find most delicious food in the world</p>
+        <a href="#menu" class="btn btn-primary">Order Now</a>
+      </div>
+    </header>
+
+    <main>
+      <!--About start -->
+      <section id="about">
+        <div class="container">
+          <div class="title">
+            <h2>The Food Lover history</h2>
+            <p>More than 25+ years of experience</p>
+          </div>
+          <div class="about-content">
+            <div>
+              <p>
+                Food Lover has been serving the finest dishes since 1999. Our
+                commitment to quality, fresh ingredients, and exceptional
+                service has made us a favorite destination for food enthusiasts.
+              </p>
+              <p>
+                We believe in creating memorable dining experiences through our
+                carefully crafted menu, warm atmosphere, and dedicated team.
+                Every dish tells a story of passion and culinary excellence.
+              </p>
+              <a href="#menu" class="btn btn-secondary">VIEW MENU</a>
+            </div>
+            <img src="about_img.png" alt="Pizza" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu Section -->
+      <section id="menu">
+        <div class="container">
+          <div class="title">
+            <h2>Our Menu</h2>
+            <p>Explore our delicious dishes</p>
+          </div>
+
+          <!-- Category Filter -->
+          <div class="menu-filters">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="pasta">Pasta</button>
+            <button class="filter-btn" data-category="pizza">Pizza</button>
+            <button class="filter-btn" data-category="burger">Burgers</button>
+            <button class="filter-btn" data-category="salad">Salads</button>
+            <button class="filter-btn" data-category="dessert">Desserts</button>
+          </div>
+
+          <!-- Menu Items Grid -->
+          <div class="menu-items" id="menuItems">
+            <!-- Items will be loaded dynamically via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!--Offers start-->
+      <section id="offers">
+        <div class="container">
+          <div class="title">
+            <h2>Our Special Offers</h2>
+            <p>Limited time deals - Don't miss out!</p>
+          </div>
+          <div class="offers-items">
+            <div>
+              <img src="offer1.png" alt="Quattor pasta" />
+              <div>
+                <h3>Quattro Formaggi Pasta</h3>
+                <p>Creamy four cheese pasta with fresh herbs</p>
+                <p><del>$25</del><span class="primary-text"> $18</span></p>
+                <button
+                  class="btn btn-primary offer-order-btn"
+                  data-item="Quattro Formaggi Pasta"
+                  data-price="18"
+                >
+                  Order Now
+                </button>
+              </div>
+            </div>
+            <div>
+              <img src="offer2.png" alt="Vegetarian Pasta" />
+              <div>
+                <h3>Vegetarian Pasta</h3>
+                <p>Fresh vegetables with penne in tomato sauce</p>
+                <p><del>$20</del><span class="primary-text"> $15</span></p>
+                <button
+                  class="btn btn-primary offer-order-btn"
+                  data-item="Vegetarian Pasta"
+                  data-price="15"
+                >
+                  Order Now
+                </button>
+              </div>
+            </div>
+            <div>
+              <img src="offer3.png" alt="Gluten-Free Pasta" />
+              <div>
+                <h3>Gluten-Free Pasta</h3>
+                <p>Healthy gluten-free pasta with vegetables</p>
+                <p><del>$22</del><span class="primary-text"> $16</span></p>
+                <button
+                  class="btn btn-primary offer-order-btn"
+                  data-item="Gluten-Free Pasta"
+                  data-price="16"
+                >
+                  Order Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--Contact Us -->
+      <section id="contact">
+        <div class="continer">
+          <div class="contact-info">
+            <h3>Send Us A Message</h3>
+          </div>
+          <div class="form">
+            <form id="contactForm">
+              <input
+                type="text"
+                name="name"
+                id="contactName"
+                placeholder="Full Name"
+                required
+              />
+              <input
+                type="email"
+                name="email"
+                id="contactEmail"
+                placeholder="Email"
+                required
+              />
+              <input
+                type="text"
+                name="subject"
+                id="contactSubject"
+                placeholder="Subject"
+              />
+              <textarea
+                name="message"
+                id="contactMessage"
+                cols="30"
+                rows="5"
+                placeholder="Enter Your Message"
+              ></textarea>
+              <button class="button" type="submit">Submit</button>
+            </form>
+          </div>
+          <div class="links">
+            <a href="https://www.facebook.com/elnidy/" target="_blank">
+              <i class="fa-brands fa-facebook"></i>
+            </a>
+            <a href="https://www.youtube.com/@_ahmednasser4608" target="_blank">
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a href="instagram.com/ahmed_elnidy" target="_blank">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer">
+      <p>
+        Copyright &copy; 2025 All rights reserved | Made by
+        <b>
+          <a href="https://www.youtube.com/@_ahmednasser4608" target="_blank">
+            Ahmed Nasser
+          </a>
+        </b>
+      </p>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Shopping Cart</h2>
+          <span class="close">&times;</span>
+        </div>
+        <div class="modal-body" id="cartItems">
+          <!-- Cart items will be loaded here -->
+        </div>
+        <div class="modal-footer">
+          <div class="cart-total">
+            <h3>Total: $<span id="cartTotal">0</span></h3>
+          </div>
+          <button id="checkoutBtn" class="btn btn-primary">Checkout</button>
+          <button id="clearCartBtn" class="btn btn-secondary">
+            Clear Cart
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+      <div class="modal-content auth-modal">
+        <span class="close">&times;</span>
+        <div id="loginForm" class="auth-form">
+          <h2>Login</h2>
+          <form id="loginFormElement">
+            <input type="email" id="loginEmail" placeholder="Email" required />
+            <input
+              type="password"
+              id="loginPassword"
+              placeholder="Password"
+              required
+            />
+            <button type="submit" class="btn btn-primary">Login</button>
+          </form>
+          <p class="auth-switch">
+            Don't have an account? <a href="#" id="showRegister">Register</a>
+          </p>
+        </div>
+        <div id="registerForm" class="auth-form" style="display: none">
+          <h2>Register</h2>
+          <form id="registerFormElement">
+            <input
+              type="text"
+              id="registerName"
+              placeholder="Full Name"
+              required
+            />
+            <input
+              type="email"
+              id="registerEmail"
+              placeholder="Email"
+              required
+            />
+            <input
+              type="password"
+              id="registerPassword"
+              placeholder="Password"
+              required
+            />
+            <input
+              type="tel"
+              id="registerPhone"
+              placeholder="Phone Number"
+              required
+            />
+            <button type="submit" class="btn btn-primary">Register</button>
+          </form>
+          <p class="auth-switch">
+            Already have an account? <a href="#" id="showLogin">Login</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checkout Modal -->
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+      <div class="modal-content" style="max-width: 700px">
+        <div class="modal-header">
+          <h2>Complete Your Order</h2>
+          <span class="close">&times;</span>
+        </div>
+        <div class="modal-body">
+          <form id="checkoutForm">
+            <!-- Delivery Information -->
+            <div style="margin-bottom: 25px">
+              <h3 style="color: #2c3e50; margin-bottom: 15px">
+                <i class="fas fa-map-marker-alt"></i> Delivery Information
+              </h3>
+              <input
+                type="text"
+                id="deliveryAddress"
+                placeholder="Delivery Address"
+                required
+                style="margin-bottom: 10px"
+              />
+              <input
+                type="tel"
+                id="deliveryPhone"
+                placeholder="Phone Number"
+                required
+                style="margin-bottom: 10px"
+              />
+              <textarea
+                id="orderNotes"
+                placeholder="Order Notes (Optional)"
+                rows="2"
+                style="margin-bottom: 0"
+              ></textarea>
+            </div>
+
+            <!-- Payment Method Selection -->
+            <div style="margin-bottom: 25px">
+              <h3 style="color: #2c3e50; margin-bottom: 15px">
+                <i class="fas fa-wallet"></i> Select Payment Method
+              </h3>
+
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                  gap: 15px;
+                "
+              >
+                <!-- Wallet Payment -->
+                <div
+                  class="payment-option"
+                  data-method="wallet"
+                  style="
+                    border: 3px solid #e1e8ed;
+                    padding: 20px;
+                    border-radius: 12px;
+                    text-align: center;
+                    cursor: pointer;
+                    transition: all 0.3s;
+                    background: #f8f9fa;
+                  "
+                >
+                  <i
+                    class="fas fa-wallet"
+                    style="font-size: 36px; color: #3498db; margin-bottom: 10px"
+                  ></i>
+                  <h4 style="margin: 8px 0; color: #2c3e50">Wallet</h4>
+                  <p style="color: #7f8c8d; font-size: 14px; margin: 5px 0">
+                    Balance:
+                  </p>
+                  <p
+                    id="walletBalance"
+                    style="color: #2ecc71; font-weight: bold; font-size: 18px"
+                  >
+                    $0.00
+                  </p>
+                </div>
+
+                <!-- Cash on Delivery -->
+                <div
+                  class="payment-option"
+                  data-method="cash"
+                  style="
+                    border: 3px solid #e1e8ed;
+                    padding: 20px;
+                    border-radius: 12px;
+                    text-align: center;
+                    cursor: pointer;
+                    transition: all 0.3s;
+                    background: #f8f9fa;
+                  "
+                >
+                  <i
+                    class="fas fa-money-bill-wave"
+                    style="font-size: 36px; color: #2ecc71; margin-bottom: 10px"
+                  ></i>
+                  <h4 style="margin: 8px 0; color: #2c3e50">Cash</h4>
+                  <p style="color: #7f8c8d; font-size: 14px">Pay on Delivery</p>
+                </div>
+
+                <!-- Credit Card -->
+                <div
+                  class="payment-option"
+                  data-method="card"
+                  style="
+                    border: 3px solid #e1e8ed;
+                    padding: 20px;
+                    border-radius: 12px;
+                    text-align: center;
+                    cursor: pointer;
+                    transition: all 0.3s;
+                    background: #f8f9fa;
+                  "
+                >
+                  <i
+                    class="fas fa-credit-card"
+                    style="font-size: 36px; color: #e74c3c; margin-bottom: 10px"
+                  ></i>
+                  <h4 style="margin: 8px 0; color: #2c3e50">Card</h4>
+                  <p style="color: #7f8c8d; font-size: 14px">Credit/Debit</p>
+                </div>
+              </div>
+
+              <input type="hidden" id="selectedPaymentMethod" required />
+            </div>
+
+            <!-- Card Details (Hidden by default) -->
+            <div
+              id="cardDetails"
+              style="
+                display: none;
+                margin-bottom: 25px;
+                padding: 20px;
+                background: #f8f9fa;
+                border-radius: 12px;
+              "
+            >
+              <h4 style="color: #2c3e50; margin-bottom: 15px">
+                <i class="fas fa-credit-card"></i> Card Information
+              </h4>
+              <input
+                type="text"
+                id="cardNumber"
+                placeholder="Card Number (e.g., 4111 1111 1111 1111)"
+                maxlength="19"
+                style="margin-bottom: 10px"
+              />
+              <input
+                type="text"
+                id="cardName"
+                placeholder="Cardholder Name"
+                style="margin-bottom: 10px"
+              />
+              <div
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px"
+              >
+                <input
+                  type="text"
+                  id="cardExpiry"
+                  placeholder="MM/YY"
+                  maxlength="5"
+                />
+                <input
+                  type="text"
+                  id="cardCVV"
+                  placeholder="CVV"
+                  maxlength="3"
+                />
+              </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div
+              class="checkout-summary"
+              style="
+                background: #f8f9fa;
+                padding: 20px;
+                border-radius: 12px;
+                margin-bottom: 20px;
+              "
+            >
+              <h3 style="color: #2c3e50; margin-bottom: 15px">
+                <i class="fas fa-receipt"></i> Order Summary
+              </h3>
+              <div id="checkoutItems"></div>
+              <hr
+                style="
+                  margin: 15px 0;
+                  border: none;
+                  border-top: 2px solid #e1e8ed;
+                "
+              />
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  font-size: 20px;
+                  font-weight: bold;
+                  color: #2c3e50;
+                "
+              >
+                <span>Total Amount:</span>
+                <span style="color: #e67e22"
+                  >$<span id="checkoutTotal">0</span></span
+                >
+              </div>
+            </div>
+
+            <!-- Payment Status Message -->
+            <div
+              id="paymentMessage"
+              style="
+                display: none;
+                padding: 15px;
+                border-radius: 8px;
+                margin-bottom: 15px;
+                text-align: center;
+              "
+            ></div>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              id="placeOrderBtn"
+              style="
+                width: 100%;
+                padding: 15px;
+                font-size: 18px;
+                font-weight: bold;
+              "
+            >
+              <i class="fas fa-check-circle"></i> Place Order
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      /* Payment Option Styles */
+      .payment-option:hover {
+        border-color: #3498db !important;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+      }
+
+      .payment-option.active {
+        border-color: #2ecc71 !important;
+        background: #d4edda !important;
+      }
+
+      .payment-option.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+
+      #paymentMessage.success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+
+      #paymentMessage.error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+
+      #paymentMessage.warning {
+        background: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeaa7;
+      }
+    </style>
+
+    <!-- User Profile Modal -->
+    <div id="profileModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>My Profile</h2>
+          <span class="close">&times;</span>
+        </div>
+        <div class="modal-body">
+          <div class="profile-info">
+            <h3 id="profileName"></h3>
+            <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+            <p><strong>Phone:</strong> <span id="profilePhone"></span></p>
+          </div>
+          <div class="profile-actions">
+            <button id="viewOrdersBtn" class="btn btn-primary">
+              View My Orders
+            </button>
+            <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rating Modal -->
+    <div id="ratingModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Rate Your Order</h2>
+          <span class="close">&times;</span>
+        </div>
+        <div class="modal-body">
+          <form id="ratingForm">
+            <input type="hidden" id="ratingOrderId" />
+            <div class="rating-stars">
+              <i class="fas fa-star rating-star" data-rating="1"></i>
+              <i class="fas fa-star rating-star" data-rating="2"></i>
+              <i class="fas fa-star rating-star" data-rating="3"></i>
+              <i class="fas fa-star rating-star" data-rating="4"></i>
+              <i class="fas fa-star rating-star" data-rating="5"></i>
+            </div>
+            <textarea
+              id="ratingComment"
+              placeholder="Share your experience (optional)"
+              rows="4"
+            ></textarea>
+            <button type="submit" class="btn btn-primary">Submit Rating</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="sc.js"></script>
+  </body>
+</html>

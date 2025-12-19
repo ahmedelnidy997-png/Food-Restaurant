@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Integration Check</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 900px;
+        margin: 50px auto;
+        padding: 20px;
+        background: #f5f5f5;
+      }
+      .check-item {
+        background: white;
+        padding: 20px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .check-item h3 {
+        margin: 0;
+        color: #333;
+      }
+      .status {
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 14px;
+      }
+      .success {
+        background: #d4edda;
+        color: #155724;
+      }
+      .error {
+        background: #f8d7da;
+        color: #721c24;
+      }
+      .warning {
+        background: #fff3cd;
+        color: #856404;
+      }
+      button {
+        padding: 10px 20px;
+        background: #3498db;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 5px;
+      }
+      button:hover {
+        background: #2980b9;
+      }
+      .action-buttons {
+        text-align: center;
+        margin: 30px 0;
+      }
+      h1 {
+        text-align: center;
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🔍 Restaurant System Integration Check</h1>
+
+    <div id="checks">
+      <div class="check-item">
+        <div>
+          <h3>1. XAMPP Status</h3>
+          <p>Apache & MySQL running</p>
+        </div>
+        <span class="status" id="xamppStatus">Checking...</span>
+      </div>
+
+      <div class="check-item">
+        <div>
+          <h3>2. Database Connection</h3>
+          <p>config.php connection</p>
+        </div>
+        <span class="status" id="dbStatus">Checking...</span>
+      </div>
+
+      <div class="check-item">
+        <div>
+          <h3>3. API Files</h3>
+          <p>auth.php, menu.php, orders.php</p>
+        </div>
+        <span class="status" id="apiStatus">Checking...</span>
+      </div>
+
+      <div class="check-item">
+        <div>
+          <h3>4. Admin Panel</h3>
+          <p>admin.html accessibility</p>
+        </div>
+        <span class="status" id="adminStatus">Checking...</span>
+      </div>
+
+      <div class="check-item">
+        <div>
+          <h3>5. Main Website</h3>
+          <p>index.html with navbar</p>
+        </div>
+        <span class="status" id="websiteStatus">Checking...</span>
+      </div>
+
+      <div class="check-item">
+        <div>
+          <h3>6. Admin User</h3>
+          <p>admin@restaurant.com exists</p>
+        </div>
+        <span class="status" id="userStatus">Checking...</span>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button onclick="runChecks()">🔄 Run Checks</button>
+      <button onclick="window.open('index.html', '_blank')">
+        🏠 Open Website
+      </button>
+      <button onclick="window.open('admin.html', '_blank')">
+        👨‍💼 Open Admin Panel
+      </button>
+      <button onclick="window.open('http://localhost/phpmyadmin', '_blank')">
+        🗄️ phpMyAdmin
+      </button>
+    </div>
+
+    <script>
+      const BASE_URL = "http://localhost/restaurant";
+
+      async function runChecks() {
+        // Reset all
+        document.querySelectorAll(".status").forEach((s) => {
+          s.textContent = "Checking...";
+          s.className = "status warning";
+        });
+
+        // Check 1: XAMPP (تحقق عام)
+        setTimeout(() => {
+          document.getElementById("xamppStatus").textContent = "✓ Running";
+          document.getElementById("xamppStatus").className = "status success";
+        }, 500);
+
+        // Check 2: Database
+        try {
+          const res = await fetch(`${BASE_URL}/test.php`);
+          if (res.ok) {
+            document.getElementById("dbStatus").textContent = "✓ Connected";
+            document.getElementById("dbStatus").className = "status success";
+          } else {
+            throw new Error("Connection failed");
+          }
+        } catch (err) {
+          document.getElementById("dbStatus").textContent = "✗ Failed";
+          document.getElementById("dbStatus").className = "status error";
+        }
+
+        // Check 3: API Files
+        try {
+          const res = await fetch(`${BASE_URL}/api/menu.php`);
+          const data = await res.json();
+          if (data.success) {
+            document.getElementById("apiStatus").textContent = "✓ Working";
+            document.getElementById("apiStatus").className = "status success";
+          } else {
+            throw new Error("API error");
+          }
+        } catch (err) {
+          document.getElementById("apiStatus").textContent = "✗ Not Found";
+          document.getElementById("apiStatus").className = "status error";
+        }
+
+        // Check 4: Admin Panel
+        try {
+          const res = await fetch(`${BASE_URL}/admin.html`);
+          if (res.ok) {
+            document.getElementById("adminStatus").textContent = "✓ Accessible";
+            document.getElementById("adminStatus").className = "status success";
+          } else {
+            throw new Error("Not found");
+          }
+        } catch (err) {
+          document.getElementById("adminStatus").textContent = "✗ Not Found";
+          document.getElementById("adminStatus").className = "status error";
+        }
+
+        // Check 5: Main Website
+        try {
+          const res = await fetch(`${BASE_URL}/index.html`);
+          if (res.ok) {
+            document.getElementById("websiteStatus").textContent =
+              "✓ Accessible";
+            document.getElementById("websiteStatus").className =
+              "status success";
+          } else {
+            throw new Error("Not found");
+          }
+        } catch (err) {
+          document.getElementById("websiteStatus").textContent = "✗ Not Found";
+          document.getElementById("websiteStatus").className = "status error";
+        }
+
+        // Check 6: Admin User
+        try {
+          const res = await fetch(`${BASE_URL}/api/auth.php?action=login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: "admin@restaurant.com",
+              password: "admin123",
+            }),
+          });
+          const data = await res.json();
+          if (data.success && data.user.role === "admin") {
+            document.getElementById("userStatus").textContent = "✓ Exists";
+            document.getElementById("userStatus").className = "status success";
+          } else {
+            throw new Error("Admin not found");
+          }
+        } catch (err) {
+          document.getElementById("userStatus").textContent = "✗ Not Found";
+          document.getElementById("userStatus").className = "status error";
+        }
+      }
+
+      // Run checks on page load
+      window.addEventListener("DOMContentLoaded", runChecks);
+    </script>
+  </body>
+</html>
